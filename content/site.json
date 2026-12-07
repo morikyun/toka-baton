@@ -1,0 +1,25 @@
+{
+  "name": "祈りの灯火リレー",
+  "nameReading": "いのりのともしびリレー",
+  "tagline": "ひとつの灯が、星座になっていく。",
+  "description": "音を真ん中に、響き合う場を、土地から土地へ。ひとりひとりが手渡しでつないでいく「祈りの灯火リレー」の、各地のライブや催しの日程と会場を案内するサイトです。",
+  "baseUrl": "https://toka-baton.pages.dev",
+  "prototype": true,
+  "prototypeNote": "試作版です。掲載している内容・お名前・日付は、確認前の仮のものです。",
+  "operator": {
+    "name": "CORE EDIT ONE株式会社",
+    "representative": "村田有理子",
+    "postalCode": "631-0007",
+    "address": "奈良県奈良市松陽台4丁目20-1"
+  },
+  "links": {
+    "notify": "",
+    "volunteerForm": "",
+    "callForm": "",
+    "contactForm": "",
+    "oshikatsu": "https://toma-oshikatsubu.pages.dev/",
+    "oshikatsuStart": "https://toma-oshikatsubu.pages.dev/start/",
+    "oshikatsuWords": "https://toma-oshikatsubu.pages.dev/words/",
+    "tomaBlog": "https://ameblo.jp/tomasource/"
+  }
+}
