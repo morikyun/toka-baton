@@ -38,6 +38,8 @@ jobs:
         run: node --test scripts/test/date-switch.test.mjs
       - name: サイトの中のリンクが、あるページを指しているかを確かめる
         run: node --test scripts/test/links.test.mjs
+      - name: 「声を届ける」のページ・README と、Issue フォームがそろっているかを確かめる
+        run: node --test scripts/test/feedback.test.mjs
       - name: サイトを組み立てる
         run: node scripts/build.mjs
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6

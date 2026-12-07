@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: はじめての方へ：送り方と、書かないでほしいこと
+    url: https://toka-baton.pages.dev/feedback/
+    about: どのフォームを選ぶか、送る前に知っておいてほしいことを、サイトの「声を届ける」のページでご案内しています。
+  - name: 灯火を呼びたい（Googleフォーム）
+    url: https://toka-baton.pages.dev/feedback/#call
+    about: 「この土地にも呼びたい」という声は、GitHub ではなく、運営の Googleフォームで受け付けています。送った内容は公開されません。
+  - name: 公開したくないご相談
+    url: https://toka-baton.pages.dev/about/#contact
+    about: 連絡先や、公開の許可がまだの写真など、公開したくない内容は、Issue には書かずに、お問い合わせフォームか Messenger で、運営に直接お送りください。

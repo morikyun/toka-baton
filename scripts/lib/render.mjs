@@ -4,6 +4,7 @@ import { pageTop } from './page-top.mjs';
 import { pageVenue } from './page-venue.mjs';
 import { pageVenues, pageWords, pageBadge, page404 } from './page-misc.mjs';
 import { pageDoc } from './page-doc.mjs';
+import { pageFeedback } from './page-feedback.mjs';
 import { badgeSvg } from './badge.mjs';
 
 export function renderSite(data) {
@@ -13,6 +14,7 @@ export function renderSite(data) {
   for (const v of data.venues) files.set(`venues/${v.slug}/index.html`, pageVenue(v, data));
   files.set('words/index.html', pageWords(data));
   files.set('badge/index.html', pageBadge(data));
+  files.set('feedback/index.html', pageFeedback(data));
   for (const p of data.pages) files.set(`${p.slug}/index.html`, pageDoc(p, data));
   files.set('404.html', page404(data));
   files.set('badge.svg', badgeSvg(data));
