@@ -36,7 +36,9 @@ Cookie は、サイトを見たときに、ブラウザに保存される小さ�
 
 お問い合わせなどのフォームには、Googleフォーム（Google LLC）を使います（いまは準備中です）。フォームのページは Google のサイトにあり、Google の Cookie が使われることがあります。
 
-地図アプリ・チケットの販売ページ・会場の公式サイトなど、リンクから移ったほかのサイトでの情報の取り扱いは、それぞれのサイトの方針によります。
+「声を届ける」のページから開く GitHub のページでは、GitHub（GitHub, Inc.）の Cookie が使われることがあります。
+
+地図アプリ・チケットの販売ページ・会場の公式サイト・GitHub など、リンクから移ったほかのサイトでの情報の取り扱いは、それぞれのサイトの方針によります。
 
 ## 5. Cookie を止めたいとき
 
@@ -46,6 +48,7 @@ Cookie は、サイトを見たときに、ブラウザに保存される小さ�
 
 - [Google のプライバシーポリシー](https://policies.google.com/privacy?hl=ja)
 - [Cloudflare のプライバシーポリシー](https://www.cloudflare.com/privacypolicy/)
+- [GitHub のプライバシーに関する方針](https://docs.github.com/ja/site-policy/privacy-policies/github-general-privacy-statement)
 
 ## 7. このポリシーを変えるとき
 
