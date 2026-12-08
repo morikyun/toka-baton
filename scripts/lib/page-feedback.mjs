@@ -87,7 +87,7 @@ export function pageFeedback(data) {
       <dl class="fcall__notes">
         <div class="fcall__note"><dt>書くこと</dt><dd>呼びたい土地と、その気持ち。バトンを繋ぐ人として手を挙げたいかどうかも、教えてください。</dd></div>
         <div class="fcall__note"><dt>送り方</dt><dd>この声は、GitHub ではなく、運営の Googleフォームで受け付けています。GitHub のアカウントは、いりません。</dd></div>
-        <div class="fcall__note"><dt>公開のこと</dt><dd>送った内容は、公開されません。運営が読んで、このリレーのご相談やお返事に使います。くわしくは<a href="/privacy/">プライバシーポリシー</a>をご覧ください。</dd></div>
+        <div class="fcall__note"><dt>公開のこと</dt><dd>送った内容は、公開されません。運営が読み、前の会のバトンを繋ぐ人など、このリレーの企画・運営の方とも共有して、ご相談やお返事に使います。くわしくは<a href="/privacy/#share">プライバシーポリシー</a>をご覧ください。</dd></div>
       </dl>
       ${btn({ href: L.callForm, label: '呼びたい声を送る' })}
       <p class="fcall__sub">${L.callForm ? 'Googleフォームが、新しいタブで開きます。' : 'Googleフォームは、いま準備しています。できあがったら、このボタンから送れるようになります。'}</p>
