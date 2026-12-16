@@ -142,7 +142,7 @@ export function pageVenue(v, data) {
     S.artists = ['出演者', '出演', `<div class="artists">${v.performers.map((p) => `<article class="artist">
       <h3 class="artist__name">${esc(p.name)}${p.reading ? `<span class="artist__reading">${esc(p.reading)}</span>` : ''}</h3>
       ${p.note ? `<p class="artist__note">${esc(p.note)}</p>` : ''}
-      ${p.profile ? `<p class="artist__profile">${esc(p.profile)}</p>` : ''}
+      ${p.profile ? `<p class="artist__profile">${esc(p.profile).replace(/\n/g, '<br>')}</p>` : ''}
     </article>`).join('')}</div>`];
   }
 
@@ -170,7 +170,7 @@ export function pageVenue(v, data) {
 
   const help = home.join.actions.find((a) => a.link === 'volunteerForm');
   S.people = ['灯す人たち', '灯す人', `${orgList(v.organizers)}
-    ${!lit && help ? `<div class="vsec__cta"><p>${esc(help.text)}</p>${btn({ href: L.volunteerForm, label: help.cta, kind: 'ghost' })}</div>` : ''}`];
+    ${!lit && help && v.volunteer ? `<div class="vsec__cta"><p>${esc(help.text)}</p>${btn({ href: L.volunteerForm, label: help.cta, kind: 'ghost' })}</div>` : ''}`];
 
   const items = [
     ...v.videos.map((x) => ({ kind: 'video', title: x.title || `${v.displayName}の動画`, by: x.by, youtubeId: x.youtubeId, url: '', venue: '' })),

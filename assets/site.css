@@ -324,7 +324,7 @@ p { text-wrap: pretty; }
 .music .sec__head { margin-bottom: 16px; }
 .music__inner { display: grid; gap: 32px; align-items: center; }
 .music__body { max-width: 30em; color: var(--night-muted); }
-.music__more { margin-top: 24px; }
+.music__more { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
 .music__cap { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; font-size: 14px; line-height: 1.6; }
 .music__song { color: var(--night-ink); font-weight: 700; }
 .music__by { font-size: 13px; color: var(--night-muted); }
