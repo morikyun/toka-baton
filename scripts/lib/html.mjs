@@ -79,6 +79,7 @@ function footer(site) {
       </ul>
       <ul>
         ${ext(L.oshikatsu, 'TOMA推し活部')}
+        ${ext(L.tomaOfficial, '總水とおまオフィシャルWEBサイト')}
         ${ext(L.tomaBlog, '總水とおまのブログ')}
       </ul>
     </nav>

@@ -113,6 +113,8 @@ function normalizeVenue(raw, slug, rel, files, errors, warnings) {
     organizers: arr(raw.organizers)
       .map((o) => ({ name: str(o?.name), role: str(o?.role), url: str(o?.url), members: arr(o?.members).map(str).filter(Boolean) }))
       .filter((o) => o.name),
+    // 「灯す人たち」の下に、手伝いの申し出を出すか（当日の手伝いを募集しない会は false）
+    volunteer: raw.volunteer !== false,
     tickets: {
       status: str(raw.tickets?.status) || 'unknown',
       saleStart: str(raw.tickets?.saleStart),

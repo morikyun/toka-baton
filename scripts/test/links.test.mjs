@@ -81,3 +81,35 @@ test('プライバシーポリシーに、運営者の名前・代表者・所�
   for (const x of [op.name, op.representative, op.address]) assert.ok(html.includes(x), `プライバシーポリシーに「${x}」がありません`);
   assert.match(html, /id="contact"[\s\S]*お問い合わせフォーム/, 'プライバシーポリシーに、お問い合わせの窓口がありません');
 });
+
+// 開催地ごとの出し分け：venue.json の volunteer を false にした会のページには、手伝いの申し出（トップの「手伝う」と同じ文とボタン）を出さない。
+// 出演者の紹介文（profile）の改行は、ページでも改行になる。沖縄も和歌山も、まだ開かれていない日に組み立てて確かめる
+const DAY = '2026-12-16';
+
+test('volunteer を false にした会のページには、手伝いの申し出が出ない', async () => {
+  const data = await loadAll(ROOT, DAY);
+  const files = renderSite(data);
+  const help = data.home.join.actions.find((a) => a.link === 'volunteerForm');
+  assert.ok(help, 'トップの「参加する」に、手伝いの申し出（volunteerForm）がありません');
+
+  // 沖縄は、当日の手伝いを募集しない
+  assert.equal(data.venues.find((v) => v.slug === '2027-okinawa')?.volunteer, false, '沖縄の venue.json は "volunteer": false のはずです');
+
+  for (const v of data.venues.filter((x) => x.status !== 'lit')) {
+    const html = files.get(`venues/${v.slug}/index.html`);
+    if (v.volunteer) assert.ok(html.includes(help.text), `${v.slug}：手伝いの申し出が出ていません`);
+    else assert.ok(!html.includes(help.text) && !html.includes(help.cta), `${v.slug}：volunteer が false なのに、手伝いの申し出が出ています`);
+  }
+});
+
+test('出演者の紹介文の改行は、ページでも改行になる', async () => {
+  const data = await loadAll(ROOT, DAY);
+  const files = renderSite(data);
+  for (const v of data.venues) {
+    const html = files.get(`venues/${v.slug}/index.html`);
+    for (const p of v.performers.filter((x) => x.profile.includes('\n'))) {
+      const first = p.profile.split('\n')[0].replace(/&/g, '&amp;');
+      assert.ok(html.includes(`${first}<br>`), `${v.slug}：「${p.name}」の紹介文の改行が、ページで改行になっていません`);
+    }
+  }
+});

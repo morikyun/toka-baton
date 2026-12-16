@@ -19,6 +19,7 @@
   "organizers": [
     { "name": "（お名前。本人の同意を確認してから）", "role": "バトンを繋ぐ人", "url": "", "members": [] }
   ],
+  "volunteer": true,
   "tickets": { "status": "unknown", "saleStart": "", "saleEnd": "", "url": "", "price": "", "note": "", "items": [] },
   "events": [],
   "links": [],

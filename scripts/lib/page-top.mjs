@@ -40,7 +40,7 @@ export function pageTop(data) {
     <div class="music__text">
       ${secHead({ title: M.title, id: 'music-title' })}
       <p class="music__body">${esc(M.text)}</p>
-      ${L.oshikatsuStart ? `<p class="music__more">${btn({ href: L.oshikatsuStart, label: '總水とおまを、もっと知る', kind: 'ghost' })}</p>` : ''}
+      ${L.tomaProfile || L.oshikatsuStart ? `<p class="music__more">${L.tomaProfile ? btn({ href: L.tomaProfile, label: '總水とおまプロフィール詳細はこちら', kind: 'ghost' }) : ''}${L.oshikatsuStart ? btn({ href: L.oshikatsuStart, label: 'はじめての方は、TOMA推し活部のはじめてガイド', kind: 'quiet' }) : ''}</p>` : ''}
     </div>
     <div class="music__media reveal">${M.youtubeId
       ? ytLite(M.youtubeId, M.videoTitle || [].concat(M.title).join(''))
