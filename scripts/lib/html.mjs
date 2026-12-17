@@ -2,6 +2,8 @@
 import { esc, fmtDate, linkAttrs, isExternal } from './util.mjs';
 
 const FONTS = 'https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&display=swap';
+// 共有したときに出る画像（OGP。1200×630）。そのページの画像がないときは、どのページもこれを使う
+export const SHARE_IMAGE = '/assets/share.jpg';
 
 const NAV = [
   ['/#story', 'はじまり'],
@@ -104,7 +106,7 @@ export function layout({ data, title = '', description = '', pagePath = '/', ima
   const base = site.baseUrl ? site.baseUrl.replace(/\/$/, '') : '';
   const abs = base ? base + pagePath : '';
   // 共有したときの画像は、公開先（baseUrl）が決まってから出す（相対パスでは読まれないため）
-  const ogImage = base && image ? base + image : '';
+  const ogImage = base ? base + (image || SHARE_IMAGE) : '';
   return `<!doctype html>
 <html lang="ja">
 <head>
