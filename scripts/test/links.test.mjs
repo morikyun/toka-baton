@@ -7,6 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadAll } from '../lib/data.mjs';
 import { renderSite } from '../lib/render.mjs';
+import { SHARE_IMAGE } from '../lib/html.mjs';
 import { switchDates } from '../lib/snapshots.mjs';
 import { todayJST } from '../lib/util.mjs';
 
@@ -112,4 +113,29 @@ test('出演者の紹介文の改行は、ページでも改行になる', async
       assert.ok(html.includes(`${first}<br>`), `${v.slug}：「${p.name}」の紹介文の改行が、ページで改行になっていません`);
     }
   }
+});
+
+// 共有したときに出る画像（OGP）：どのページにも出て、その画像のファイルがある。
+// 開催地のページは shareImage（ページには出ない）、なければ告知画像（visual）、どちらもなければサイト全体の共有画像（assets/share.jpg）
+test('どのページにも共有画像があり、その画像のファイルがある', async (t) => {
+  const data = await loadAll(ROOT, DAY);
+  const base = (data.site.baseUrl || '').replace(/\/$/, '');
+  if (!base) return t.skip('site.json の baseUrl が空のあいだは、共有画像を出しません');
+  const files = renderSite(data);
+  for (const [rel, body] of files) {
+    if (!rel.endsWith('.html')) continue;
+    const img = /<meta property="og:image" content="([^"]+)">/.exec(body)?.[1];
+    assert.ok(img?.startsWith(`${base}/`), `${rel}：共有画像（og:image）がないか、公開先（baseUrl）から始まっていません`);
+    assert.ok(exists(files, fileOf(img.slice(base.length))), `${rel}：共有画像「${img}」のファイルがありません`);
+    assert.ok(body.includes('<meta name="twitter:card" content="summary_large_image">'), `${rel}：共有したときに、画像が大きく出る形になっていません`);
+  }
+  for (const v of data.venues) {
+    const own = v.shareImage || v.visual?.src;
+    const want = base + (own ? `${v.url}${encodeURIComponent(own)}` : SHARE_IMAGE);
+    const html = files.get(`venues/${v.slug}/index.html`);
+    assert.ok(html.includes(`<meta property="og:image" content="${want}">`), `${v.slug}：共有画像が「${want}」になっていません`);
+    if (v.shareImage) assert.ok(!html.includes(`src="${v.url}${encodeURIComponent(v.shareImage)}"`), `${v.slug}：共有画像（shareImage）が、ページの中にも出ています`);
+  }
+  // 和歌山は、ページには出さない共有画像（shareImage）を使う
+  assert.equal(data.venues.find((v) => v.slug === '2027-wakayama')?.shareImage, 'share.jpg', '和歌山の venue.json は "shareImage": "share.jpg" のはずです');
 });

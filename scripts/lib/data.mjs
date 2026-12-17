@@ -129,6 +129,8 @@ function normalizeVenue(raw, slug, rel, files, errors, warnings) {
     },
     // 告知画像（フライヤーなど）。あるときは、ページのいちばん上に大きく出る
     visual: str(raw.visual?.src) ? { src: str(raw.visual.src), alt: str(raw.visual.alt) } : null,
+    // 共有したときに出る画像（OGP）。ページには出ない。ないときは告知画像、それもないときはサイト全体の共有画像（assets/share.jpg）
+    shareImage: str(raw.shareImage),
     // 前夜祭・ツアーなど、あわせて開かれる会
     events: arr(raw.events)
       .map((e) => ({
@@ -189,6 +191,11 @@ function normalizeVenue(raw, slug, rel, files, errors, warnings) {
     if (!g.alt) errors.push(`${rel}: 告知画像の説明（visual の alt）が空です。何が写っているか、どんな文字が入っているかを短く書いてください。`);
     if (!PHOTO_EXT.test(g.src)) errors.push(`${rel}: 告知画像「${g.src}」は jpg / png / webp のどれかにしてください。`);
     else if (!files.includes(g.src)) errors.push(`${rel}: 告知画像「${g.src}」が、このフォルダの中に見つかりません。`);
+  }
+  if (v.shareImage) {
+    // webp は、アプリによっては共有したときに出ないので、jpg か png にする
+    if (!/\.(jpe?g|png)$/i.test(v.shareImage)) errors.push(`${rel}: 共有画像（shareImage）「${v.shareImage}」は jpg か png にしてください。webp は、アプリによっては共有したときに出ません。`);
+    else if (!files.includes(v.shareImage)) errors.push(`${rel}: 共有画像（shareImage）「${v.shareImage}」が、このフォルダの中に見つかりません。`);
   }
   v.events.forEach((e, i) => {
     const name = e.title ? `関連イベント「${e.title}」` : `関連イベントの${i + 1}番目（events）`;

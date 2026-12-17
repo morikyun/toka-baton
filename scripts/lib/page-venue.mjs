@@ -42,6 +42,8 @@ export function pageVenue(v, data) {
   // 告知画像があるときは、日本地図と同じ場所に重ねて置き、ボタンで切りかえられるようにする。
   // はじめは地図。描き終わると、告知画像が横から入る（assets/site.js の 7。JavaScript がなくてもボタンで切りかえられる）
   const visualSrc = v.visual ? `${v.url}${encodeURIComponent(v.visual.src)}` : '';
+  // 共有したときに出る画像：shareImage があればそれ、なければ告知画像。どちらもなければ、サイト全体の共有画像になる（html.mjs）
+  const shareSrc = v.shareImage ? `${v.url}${encodeURIComponent(v.shareImage)}` : visualSrc;
   const heroMap = mapFigure({ data, idPrefix: 'v', highlight: v.slug, mini: true });
   const heroMedia = v.visual
     ? `<div class="vstage" data-stage>
@@ -222,7 +224,7 @@ export function pageVenue(v, data) {
     title: v.displayName,
     description: `${official ? `${official}。` : ''}${v.dateLabel}　${v.venueName}。${v.lead}`,
     pagePath: v.url,
-    image: visualSrc,
+    image: shareSrc,
     bodyClass: `page-venue is-${v.status}`,
     content: [hero, '<div class="dawn" aria-hidden="true"></div>', subnav, sections, end].join('\n'),
     hideNext: !!next && next.slug === v.slug,
