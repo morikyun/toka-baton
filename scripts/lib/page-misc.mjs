@@ -85,5 +85,7 @@ export function page404(data) {
     <div class="nf__btns">${btn({ href: '/', label: 'トップへもどる' })}${btn({ href: '/venues/', label: 'すべての灯火を見る', kind: 'ghost' })}</div>
   </div>
 </section>`;
-  return layout({ data, title: 'ページが見つかりません', pagePath: '/404.html', bodyClass: 'page-404', content });
+  // ないアドレスでは、日付で切りかえるプログラム（_worker.js）が動かない。公開の日に「試作」の印が残らないように、はじめからつけない
+  const plain = { ...data, site: { ...data.site, prototype: false } };
+  return layout({ data: plain, title: 'ページが見つかりません', pagePath: '/404.html', bodyClass: 'page-404', content });
 }

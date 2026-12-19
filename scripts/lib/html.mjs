@@ -20,6 +20,14 @@ export const logoMark = () =>
   + '<circle cx="7.5" cy="22" r="2.6" fill="currentColor"/><circle cx="16" cy="9.5" r="3.2" fill="currentColor"/>'
   + '<circle cx="24.5" cy="19" r="2.2" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>';
 
+// サイトの題名をページの中に出すときの形（esc や md を通したあとの HTML にかける）
+//   「⭐︎」… 端末によって黄色い絵文字になるので、サイトの色の星の絵にする（読み上げでは飛ばす）
+//   「― … ―」… 途中で折り返さない
+const TITLE_STAR = '<svg class="tstar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.9L14.65 9.26L22.46 9.5L16.28 14.29L18.47 21.8L12 17.4L5.53 21.8L7.72 14.29L1.54 9.5L9.35 9.26z"/></svg>';
+export const titleHtml = (html) => html
+  .replace(/⭐[\uFE0E\uFE0F]?/g, TITLE_STAR)
+  .replace(/― [^―<]+ ―/g, (s) => `<span class="ln">${s}</span>`);
+
 // リンク先が空のときは「準備中」のボタンになる
 export function btn({ href, label, kind = 'primary', pending = '準備中', cls = '' }) {
   const c = `btn btn--${kind}${cls ? ' ' + cls : ''}`;
@@ -101,7 +109,8 @@ function footer(site) {
 
 export function layout({ data, title = '', description = '', pagePath = '/', image = '', bodyClass = '', content, hideNext = false }) {
   const { site, next } = data;
-  const fullTitle = title ? `${title}｜${site.name}` : `${site.name}｜${site.tagline}`;
+  // トップは正式な題名（site.title）、ほかのページは「ページの題名｜短い名前（site.name）」
+  const fullTitle = title ? `${title}｜${site.name}` : site.title || `${site.name}｜${site.tagline}`;
   const desc = description || site.description;
   const base = site.baseUrl ? site.baseUrl.replace(/\/$/, '') : '';
   const abs = base ? base + pagePath : '';

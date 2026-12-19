@@ -5,13 +5,13 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
-import { mkdtemp, readFile, rm, copyFile } from 'node:fs/promises';
+import { mkdtemp, readFile, writeFile, rm, cp, copyFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { loadAll } from '../lib/data.mjs';
 import { renderSite } from '../lib/render.mjs';
-import { futureVersions, snapshotList, steady, urlPath, SNAP_FOLDER } from '../lib/snapshots.mjs';
+import { futureVersions, snapshotList, routesJson, steady, urlPath, SNAP_FOLDER } from '../lib/snapshots.mjs';
 import { handle, pickSnapshot, todayJST } from '../lib/date-switch.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -46,10 +46,10 @@ function fakeAssets(read) {
   };
 }
 
-async function setup() {
-  const base = await loadAll(ROOT, BASE);
+async function setup(root = ROOT) {
+  const base = await loadAll(root, BASE);
   const baseFiles = renderSite(base);
-  const versions = await futureVersions(ROOT, base, baseFiles);
+  const versions = await futureVersions(root, base, baseFiles);
   const all = new Map(baseFiles);
   for (const v of versions) for (const [rel, body] of v.files) all.set(`${SNAP_FOLDER}/${v.date}/${rel}`, body);
   return { baseFiles, versions, snapshots: snapshotList(versions), env: { ASSETS: fakeAssets((p) => all.get(p.slice(1))) } };
@@ -89,6 +89,44 @@ test('どの日に見ても、その日に組み立て直したサイトと同�
       if (exact.has(date)) assert.equal(got, body, `${date} ${p}`);
       else assert.equal(steady(got), steady(body), `${date} ${p}`);
     }
+  }
+});
+
+test('正式に公開する日の0時に、どのページからも「試作」の印と、検索エンジンへのお断りが外れる', async () => {
+  // 公開が終わって site.json が変わったあとも確かめられるように、公開の前の形にした写しで組み立てる
+  const root = await mkdtemp(path.join(os.tmpdir(), 'relay-'));
+  try {
+    await cp(path.join(ROOT, 'content'), path.join(root, 'content'), { recursive: true });
+    const file = path.join(root, 'content', 'site.json');
+    const site = JSON.parse(await readFile(file, 'utf8'));
+    const save = (x) => writeFile(file, JSON.stringify({ ...site, ...x }));
+
+    await save({ prototype: true, publicFrom: '2026-12-21' });
+    const { baseFiles, versions, snapshots, env } = await setup(root);
+    const get = async (p, time) => (await handle(new Request(PROD + p), env, snapshots, Date.parse(time))).text();
+    const before = '2026-12-20T23:59:59+09:00';
+    const after = '2026-12-21T00:00:00+09:00';
+    const draft = /logo__proto|site-footer__proto|<meta name="robots"/;
+
+    const pages = [...baseFiles.keys()].filter((rel) => rel.endsWith('.html') && rel !== '404.html').map(urlPath);
+    for (const p of pages) {
+      assert.match(await get(p, before), draft, `${p}：公開の前なのに、「試作」の印がありません`);
+      assert.doesNotMatch(await get(p, after), draft, `${p}：公開の日なのに、「試作」の印が残っています`);
+    }
+    assert.match(await get('/robots.txt', before), /^Disallow: \/$/m);
+    assert.equal(await get('/robots.txt', after), 'User-agent: *\nAllow: /\n');
+
+    // 切りかえるプログラムが、どのページと robots.txt でも動く
+    const { include } = JSON.parse(routesJson(versions));
+    for (const p of [...pages, '/robots.txt']) assert.ok(include.includes(p) || include.includes('/*'), `${p} で _worker.js が動きません`);
+    // 「見つかりません」のページは、プログラムを通らずに出るので、はじめから印がない
+    assert.doesNotMatch(baseFiles.get('404.html'), draft);
+
+    // 日付の書きまちがいは、チェックで止まる（試作の表示が、気づかないまま続かないように）
+    await save({ prototype: true, publicFrom: '2026/12/21' });
+    assert.ok((await loadAll(root, BASE)).errors.some((e) => e.includes('publicFrom')));
+  } finally {
+    await rm(root, { recursive: true, force: true });
   }
 });
 

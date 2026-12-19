@@ -18,6 +18,8 @@ export function renderSite(data) {
   for (const p of data.pages) files.set(`${p.slug}/index.html`, pageDoc(p, data));
   files.set('404.html', page404(data));
   files.set('badge.svg', badgeSvg(data));
-  if (data.site.prototype) files.set('robots.txt', 'User-agent: *\nDisallow: /\n');
+  // 検索エンジンへの案内。試作のあいだだけ、お断りにする。
+  // 公開の日に前の版のお断りが残らないように、公開したあともファイルは作る（版で切りかわるのは、その版にあるファイルだけ）
+  files.set('robots.txt', `User-agent: *\n${data.site.prototype ? 'Disallow' : 'Allow'}: /\n`);
   return files;
 }

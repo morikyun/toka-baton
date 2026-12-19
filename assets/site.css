@@ -1,4 +1,4 @@
-/* 祈りの灯火リレー
+/* 星奉灯火リレー
    夜（物語）→ 夜明け → 朝（参加の入口）の順に、色がいちどだけ切りかわる設計です。
    アンバー色はボタンだけ、金色は星と線だけに使います。 */
 
@@ -288,6 +288,9 @@ p { text-wrap: pretty; }
 .hero { padding-block: 36px 64px; }
 .hero__inner { position: relative; display: grid; gap: 28px; align-items: center; }
 .hero__title { font-size: clamp(32px, 8.6vw, 50px); line-height: 1.35; letter-spacing: .06em; }
+.hero__sub { display: block; margin-top: .5em; font-size: .52em; line-height: 1.5; letter-spacing: .12em; color: var(--gold-soft); }
+.tstar { display: inline-block; width: .86em; height: .86em; vertical-align: -.07em; fill: var(--gold-soft); }
+.prose .tstar { fill: currentColor; }
 .hero__lead { margin-top: 20px; max-width: 30em; font-size: 16px; line-height: 2; color: var(--night-muted); }
 .hero__ctas { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
 @media (min-width: 720px) { .hero__lead { font-size: 17px; } }
