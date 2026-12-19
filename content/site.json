@@ -6,7 +6,7 @@
   "description": "音を真ん中に、響き合う場を、土地から土地へ。ひとりひとりが手渡しでつないでいく「星奉灯火リレー」の、各地のライブや催しの日程と会場を案内するサイトです。",
   "baseUrl": "https://toka-baton.pages.dev",
   "prototype": true,
-  "publicFrom": "2026-12-21",
+  "publicFrom": "2026-12-22",
   "prototypeNote": "試作版です。掲載している内容・お名前・日付は、確認前の仮のものです。",
   "operator": {
     "name": "CORE EDIT ONE株式会社",
