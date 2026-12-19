@@ -1,10 +1,12 @@
 {
-  "name": "祈りの灯火リレー",
-  "nameReading": "いのりのともしびリレー",
+  "name": "星奉灯火リレー",
+  "nameReading": "",
+  "title": "星繋ぐ⭐︎あなたの物語り ― 星奉灯火リレー ―",
   "tagline": "ひとつの灯が、星座になっていく。",
-  "description": "音を真ん中に、響き合う場を、土地から土地へ。ひとりひとりが手渡しでつないでいく「祈りの灯火リレー」の、各地のライブや催しの日程と会場を案内するサイトです。",
+  "description": "音を真ん中に、響き合う場を、土地から土地へ。ひとりひとりが手渡しでつないでいく「星奉灯火リレー」の、各地のライブや催しの日程と会場を案内するサイトです。",
   "baseUrl": "https://toka-baton.pages.dev",
   "prototype": true,
+  "publicFrom": "2026-12-21",
   "prototypeNote": "試作版です。掲載している内容・お名前・日付は、確認前の仮のものです。",
   "operator": {
     "name": "CORE EDIT ONE株式会社",
@@ -15,7 +17,7 @@
   "links": {
     "notify": "",
     "volunteerForm": "",
-    "callForm": "",
+    "callForm": "https://forms.gle/bVUwgHfKatcHwdkL6",
     "contactForm": "",
     "repo": "https://github.com/morikyun/toka-baton",
     "oshikatsu": "https://toma-oshikatsubu.pages.dev/",

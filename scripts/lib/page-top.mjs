@@ -1,7 +1,7 @@
 // トップページ：はじめての方が「なにが・いつ・どこで」をつかめる順に並べる
 // 夜（物語）→ 夜明け → 朝（参加の入口）
 import { esc } from './util.mjs';
-import { layout, btn, secHead } from './html.mjs';
+import { layout, btn, secHead, titleHtml } from './html.mjs';
 import { mapFigure, venueCard, unknownCard, mediaTile, glossaryList, orgList, ph, ytLite } from './parts.mjs';
 
 export function pageTop(data) {
@@ -14,7 +14,7 @@ export function pageTop(data) {
   <div class="hero__inner wrap">
     <div class="hero__text">
       <p class="eyebrow">${esc(H.eyebrow)}</p>
-      <h1 class="hero__title" id="hero-title">${H.title.map((s) => `<span class="ln">${esc(s)}</span>`).join('')}</h1>
+      <h1 class="hero__title" id="hero-title">${H.title.map((s) => `<span class="ln">${titleHtml(esc(s))}</span>`).join('')}${H.subtitle ? ` <span class="hero__sub">${esc(H.subtitle)}</span>` : ''}</h1>
       <p class="hero__lead">${esc(H.lead)}</p>
       <div class="hero__ctas">
         ${next ? btn({ href: next.url, label: next.status === 'today' ? '今日の灯火へ' : '次の灯火へ' }) : btn({ href: '/venues/', label: 'すべての灯火を見る' })}

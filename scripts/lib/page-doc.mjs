@@ -7,14 +7,14 @@
 //   ## 見出し {#contact} … 見出しのうしろの {#英字} は、その段のアドレス（/about/#contact など）
 import { esc } from './util.mjs';
 import { md } from './markdown.mjs';
-import { layout, btn } from './html.mjs';
+import { layout, btn, titleHtml } from './html.mjs';
 import { pageHero } from './page-misc.mjs';
 
 // ページの説明文（検索や共有のときに出る文）
 export const DOC_PAGES = {
-  about: '「祈りの灯火リレー」の案内サイトの運営者と、ご利用にあたってのお願いです。',
-  privacy: '「祈りの灯火リレー」の案内サイトでお預かりする、個人情報の取り扱いについて。',
-  cookie: '「祈りの灯火リレー」の案内サイトでの Cookie（クッキー）の使い方と、外部のサービスへ送られる情報について。',
+  about: '「星奉灯火リレー」の案内サイトの運営者と、ご利用にあたってのお願いです。',
+  privacy: '「星奉灯火リレー」の案内サイトでお預かりする、個人情報の取り扱いについて。',
+  cookie: '「星奉灯火リレー」の案内サイトでの Cookie（クッキー）の使い方と、外部のサービスへ送られる情報について。',
 };
 
 function operatorBlock(op = {}) {
@@ -37,7 +37,7 @@ function render(src, site) {
     .replaceAll('{{運営者名}}', site.operator?.name || '')
     .replace(/^[ \t]*\{\{運営者\}\}[ \t]*$/gm, '\n\n@@OPERATOR@@\n\n')
     .replace(/^[ \t]*\{\{お問い合わせ\}\}[ \t]*$/gm, '\n\n@@CONTACT@@\n\n');
-  return md(text)
+  return titleHtml(md(text))
     .replaceAll('<p>@@OPERATOR@@</p>', operatorBlock(site.operator))
     .replaceAll('<p>@@CONTACT@@</p>', contactBlock(site.links));
 }

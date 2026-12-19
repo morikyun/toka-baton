@@ -225,6 +225,11 @@ export async function loadAll(root, today) {
   site.links = site.links || {};
   for (const [k, u] of Object.entries(site.links)) checkLink(u, `links.${k}`, 'content/site.json', errors);
   if (site.baseUrl && !isHttpsUrl(site.baseUrl)) errors.push('content/site.json: baseUrl は「https://」から始まる形で書いてください。');
+  // 正式に公開する日（publicFrom）が来たら、prototype が true のままでも「試作」を外す。
+  // 日付で切りかわる仕組み（scripts/lib/snapshots.mjs）に乗るので、日本時間の0時に、組み立て直しを待たずに変わる
+  const publicFrom = str(site.publicFrom);
+  if (publicFrom && !parseDate(publicFrom)) errors.push('content/site.json: 正式に公開する日（publicFrom）は「2026-12-21」のような形で書いてください。');
+  site.prototype = !!site.prototype && !(publicFrom && publicFrom <= today);
   // 運営者：ページの下と、このサイトについて・プライバシーポリシーに出る
   if (!str(site.operator?.name) || !str(site.operator?.address)) {
     errors.push('content/site.json: 運営者（operator）の name（名前）と address（所在地）を入れてください。ページの下と、プライバシーポリシーに出ます。');

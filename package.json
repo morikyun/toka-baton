@@ -1,8 +1,8 @@
 {
-  "name": "inori-tomoshibi-relay",
+  "name": "toka-baton",
   "private": true,
   "version": "0.1.0",
-  "description": "祈りの灯火リレー 案内サイト",
+  "description": "星奉灯火リレー 案内サイト",
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
