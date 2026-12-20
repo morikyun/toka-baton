@@ -8,6 +8,7 @@ import { readFileSync } from 'node:fs';
 import { mkdtemp, readFile, writeFile, rm, cp, copyFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
+import vm from 'node:vm';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { loadAll } from '../lib/data.mjs';
 import { renderSite } from '../lib/render.mjs';
@@ -125,6 +126,48 @@ test('正式に公開する日の0時に、どのページからも「試作」�
     // 日付の書きまちがいは、チェックで止まる（試作の表示が、気づかないまま続かないように）
     await save({ prototype: true, publicFrom: '2026/12/21' });
     assert.ok((await loadAll(root, BASE)).errors.some((e) => e.includes('publicFrom')));
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+// ページに入っているアナリティクスのタグを、そのアドレスで開いたつもりで動かす
+function runAnalytics(html, hostname) {
+  const loaded = [];
+  const page = { location: { hostname }, document: { createElement: () => ({}), head: { appendChild: (el) => loaded.push(el.src) } } };
+  page.window = page;
+  const code = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]).find((x) => x.includes('googletagmanager'));
+  vm.runInNewContext(code, page);
+  return { loaded, calls: JSON.parse(JSON.stringify((page.dataLayer || []).map((x) => [...x]))) };
+}
+
+test('Google アナリティクスは、正式に公開する日の0時から、公開先で開いたときだけ動き、広告のための機能を使わない', async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), 'relay-'));
+  try {
+    await cp(path.join(ROOT, 'content'), path.join(root, 'content'), { recursive: true });
+    const file = path.join(root, 'content', 'site.json');
+    const site = JSON.parse(await readFile(file, 'utf8'));
+    const save = (x) => writeFile(file, JSON.stringify({ ...site, prototype: true, publicFrom: '2026-12-21', ...x }));
+    const htmlOn = async (date) => [...renderSite(await loadAll(root, date))].filter(([rel]) => rel.endsWith('.html'));
+
+    await save({ analyticsId: 'G-TEST12345' });
+    for (const [rel, html] of await htmlOn('2026-12-20')) assert.ok(!html.includes('googletagmanager'), `${rel}：公開の前なのに、アナリティクスのタグが入っています`);
+    for (const [rel, html] of await htmlOn('2026-12-21')) {
+      assert.equal(html.split('googletagmanager').length, 2, `${rel}：アナリティクスのタグが、ちょうど1つではありません`);
+      for (const host of ['pr-9.toka-baton.pages.dev', 'localhost']) assert.deepEqual(runAnalytics(html, host), { loaded: [], calls: [] }, `${rel}：${host} で、アナリティクスが動いています`);
+      const { loaded, calls } = runAnalytics(html, new URL(PROD).hostname);
+      assert.deepEqual(loaded, ['https://www.googletagmanager.com/gtag/js?id=G-TEST12345'], rel);
+      // 広告のための機能を止める設定が、数えはじめる（config）より先にある
+      assert.deepEqual(calls.map((c) => c[0]), ['consent', 'js', 'config'], rel);
+      assert.deepEqual(calls[0][2], { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' }, rel);
+      assert.deepEqual(calls[2], ['config', 'G-TEST12345', { allow_google_signals: false, allow_ad_personalization_signals: false }], rel);
+    }
+
+    // 測定 ID が空なら、何も入れない。書きまちがいは、チェックで止まる
+    await save({ analyticsId: '' });
+    for (const [rel, html] of await htmlOn('2026-12-21')) assert.ok(!html.includes('googletagmanager'), rel);
+    await save({ analyticsId: 'G-test 12345' });
+    assert.ok((await loadAll(root, BASE)).errors.some((e) => e.includes('analyticsId')));
   } finally {
     await rm(root, { recursive: true, force: true });
   }

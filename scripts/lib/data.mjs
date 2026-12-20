@@ -230,6 +230,10 @@ export async function loadAll(root, today) {
   const publicFrom = str(site.publicFrom);
   if (publicFrom && !parseDate(publicFrom)) errors.push('content/site.json: 正式に公開する日（publicFrom）は「2026-12-21」のような形で書いてください。');
   site.prototype = !!site.prototype && !(publicFrom && publicFrom <= today);
+  // Google アナリティクスの測定 ID。「試作」のあいだは空にして、ページに入れない（数えはじめるのは、正式に公開した日の0時から）
+  const analyticsId = str(site.analyticsId);
+  if (analyticsId && !/^G-[A-Z0-9]+$/.test(analyticsId)) errors.push(`content/site.json: Google アナリティクスの測定 ID（analyticsId）は、「G-」のあとに大文字の英字と数字が続く形で書いてください（今は「${analyticsId}」）。`);
+  site.analyticsId = site.prototype ? '' : analyticsId;
   // 運営者：ページの下と、このサイトについて・プライバシーポリシーに出る
   if (!str(site.operator?.name) || !str(site.operator?.address)) {
     errors.push('content/site.json: 運営者（operator）の name（名前）と address（所在地）を入れてください。ページの下と、プライバシーポリシーに出ます。');
