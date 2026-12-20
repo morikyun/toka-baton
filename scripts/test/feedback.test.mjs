@@ -91,6 +91,18 @@ test('ページのボタンが、それぞれのフォームを開く', async ()
   }
 });
 
+test('お問い合わせのボタンが、運営の Googleフォームを開く（URL が決まるまでは「準備中」）', async () => {
+  const data = await loadAll(ROOT, '2026-07-01');
+  const site = renderSite(data);
+  const { contactForm } = data.site.links;
+  for (const [rel, kind, label] of [['about', 'primary', 'お問い合わせフォーム'], ['privacy', 'primary', 'お問い合わせフォーム'], ['feedback', 'ghost', 'お問い合わせフォームへ']]) {
+    const want = contactForm
+      ? `<a class="btn btn--${kind}" href="${esc(contactForm)}" target="_blank" rel="noopener">${label}<`
+      : `<span class="btn btn--${kind} is-pending" aria-disabled="true">${label}<span class="btn__note">準備中</span></span>`;
+    assert.ok(site.get(`${rel}/index.html`).includes(want), `${rel}：お問い合わせのボタンが「${contactForm || '準備中'}」になっていません`);
+  }
+});
+
 test('README の登録ガイドが、どのフォームも、名前・Type・ラベルをそろえて案内している', async () => {
   const readme = readFileSync(path.join(ROOT, 'README.md'), 'utf8').split('\n');
   const { site } = await loadAll(ROOT, '2026-07-01');

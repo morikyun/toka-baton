@@ -678,7 +678,7 @@ a.rnav:hover { transform: translateY(-2px); border-color: rgba(212, 175, 55, .7)
 .prose > * + * { margin-top: 1.2em; }
 .prose h3 { margin-top: 1.8em; font-size: 20px; }
 .prose ul { padding-left: 1.3em; }
-.prose a { color: var(--accent-text); }
+.prose a:not(.btn) { color: var(--accent-text); }
 .prose blockquote,
 .prose .quote {
   margin-top: 1.6em; padding: 20px 22px; border-radius: 14px; border-left: 3px solid var(--gold);

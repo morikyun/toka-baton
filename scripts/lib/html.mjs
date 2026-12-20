@@ -107,6 +107,24 @@ function footer(site) {
 </footer>`;
 }
 
+// Google アナリティクスのタグ。測定 ID は site.json の analyticsId（空のときと「試作」のあいだは、何も入れない）。
+// クッキーポリシーに書いたとおり、広告のための機能は、ここですべて止める（アナリティクスの画面の設定が変わっても、使われないように）。
+// 動くのは公開先（baseUrl）で開いたときだけ。確認用サイト（pr-3.toka-baton.pages.dev など）と手元では、読みこまない
+function analytics({ analyticsId: id, baseUrl }) {
+  if (!id || !baseUrl) return '';
+  return `<script>
+if (location.hostname === '${new URL(baseUrl).hostname}') {
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+  gtag('js', new Date());
+  gtag('config', '${id}', { allow_google_signals: false, allow_ad_personalization_signals: false });
+  document.head.appendChild(Object.assign(document.createElement('script'), { async: true, src: 'https://www.googletagmanager.com/gtag/js?id=${id}' }));
+}
+</script>
+`;
+}
+
 export function layout({ data, title = '', description = '', pagePath = '/', image = '', bodyClass = '', content, hideNext = false }) {
   const { site, next } = data;
   // トップは正式な題名（site.title）、ほかのページは「ページの題名｜短い名前（site.name）」
@@ -137,7 +155,7 @@ ${abs ? `<meta property="og:url" content="${esc(abs)}">\n<link rel="canonical" h
 <link rel="stylesheet" href="/assets/site.css">
 <script>document.documentElement.classList.add('js')</script>
 <script src="/assets/site.js" defer></script>
-</head>
+${analytics(site)}</head>
 <body class="${bodyClass}">
 <a class="skip" href="#main">本文へ移動</a>
 ${hideNext ? '' : nextBar(next)}
