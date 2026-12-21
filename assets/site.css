@@ -292,6 +292,7 @@ p { text-wrap: pretty; }
 .tstar { display: inline-block; width: .86em; height: .86em; vertical-align: -.07em; fill: var(--gold-soft); }
 .prose .tstar { fill: currentColor; }
 .hero__lead { margin-top: 20px; max-width: 30em; font-size: 16px; line-height: 2; color: var(--night-muted); }
+.hero__lead > p + p { margin-top: 1em; }
 .hero__ctas { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
 @media (min-width: 720px) { .hero__lead { font-size: 17px; } }
 @media (min-width: 960px) {
@@ -328,6 +329,9 @@ p { text-wrap: pretty; }
 .music__inner { display: grid; gap: 32px; align-items: center; }
 .music__body { max-width: 30em; color: var(--night-muted); }
 .music__more { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+/* 長いボタンは、幅が足りないときだけ折り返す（スマホで横にはみ出さないように） */
+.music__more .btn, .ticket__btns .btn { white-space: normal; text-wrap: balance; word-break: auto-phrase; padding-block: 10px; }
+.music__more .btn--ghost, .ticket__btns .btn { text-align: center; }
 .music__cap { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; font-size: 14px; line-height: 1.6; }
 .music__song { color: var(--night-ink); font-weight: 700; }
 .music__by { font-size: 13px; color: var(--night-muted); }
