@@ -15,7 +15,7 @@ export function pageTop(data) {
     <div class="hero__text">
       <p class="eyebrow">${esc(H.eyebrow)}</p>
       <h1 class="hero__title" id="hero-title">${H.title.map((s) => `<span class="ln">${titleHtml(esc(s))}</span>`).join('')}${H.subtitle ? ` <span class="hero__sub">${esc(H.subtitle)}</span>` : ''}</h1>
-      <p class="hero__lead">${esc(H.lead)}</p>
+      <div class="hero__lead">${[].concat(H.lead).map((p) => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('')}</div>
       <div class="hero__ctas">
         ${next ? btn({ href: next.url, label: next.status === 'today' ? '今日の灯火へ' : '次の灯火へ' }) : btn({ href: '/venues/', label: 'すべての灯火を見る' })}
         ${btn({ href: '#story', label: 'はじまりの物語', kind: 'ghost' })}
