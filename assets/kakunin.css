@@ -1,0 +1,116 @@
+/* 確認用のページ（/kakunin/）。色と文字は site.css のものを使い、ここには、このページだけの形を書きます */
+.page-kakunin main { line-break: strict; }
+.page-kakunin main :is(p, li, dd) { word-break: auto-phrase; }
+.kk-wrap { max-width: 784px; }
+.kk-strip { padding-block: 10px; background: var(--lit-bg); color: var(--lit-ink); font-size: 14px; font-weight: 700; line-height: 1.6; text-align: center; }
+.kk-strip .wrap { display: block; }
+.kk-strip__btn { min-height: 36px; padding: 0 8px; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.kk-strip:has(.kk-strip__btn) { padding-bottom: 4px; }
+.kk-h2 { font-size: clamp(20px, 5vw, 24px); }
+.kk-title { font-size: clamp(24px, 6.2vw, 34px); }
+.kk-empty { padding: 14px 18px; border: 1.5px dashed var(--line-strong); border-radius: var(--radius); font-size: 14px; line-height: 1.8; color: var(--ink-2); }
+
+/* お名前：その人の星空 */
+.kk-hero { position: relative; overflow: hidden; padding-block: 48px 44px; }
+.kk-hero .wrap { position: relative; }
+.kk-eyebrow { margin-bottom: 14px; letter-spacing: .14em; }
+.kk-eyebrow .tstar { width: 1em; height: 1em; }
+.kk-name { font-size: clamp(30px, 9.8vw, 60px); line-height: 1.35; letter-spacing: .08em; text-wrap: wrap; }
+.kk-role { margin-top: 14px; max-width: 32em; font-size: 16px; line-height: 1.8; color: var(--night-muted); }
+.kk-role.kk-empty { display: inline-block; border-color: rgba(244, 239, 230, .34); color: var(--night-muted); }
+.kk-sky { position: absolute; inset: 0; pointer-events: none; }
+.kk-sky i { position: absolute; border-radius: 50%; background: var(--night-ink); }
+@media (prefers-reduced-motion: no-preference) {
+  .kk-sky .is-twinkle { animation: kk-twinkle 5s ease-in-out infinite; }
+}
+@keyframes kk-twinkle { 50% { opacity: .05; } }
+
+/* 動画：いちばん上の1本は、夜明けの色にかかる位置から始まる */
+.kk-body { display: flow-root; padding-bottom: 72px; } /* flow-root：動画だけが、上の夜明けに重なるように */
+.kk-videos { position: relative; margin-top: -64px; display: grid; gap: 56px; }
+.kk-video .yt, .kk-video .yt-frame { box-shadow: 0 26px 44px -26px rgba(20, 27, 49, .6); }
+.kk-video .yt { background: var(--night); } /* 絵が届くまでの色 */
+.kk-video .yt img { position: absolute; inset: 0; }
+.kk-video__title { margin-top: 22px; font-size: clamp(22px, 5.9vw, 30px); }
+.kk-video__text { margin-top: 10px; color: var(--ink-2); }
+.kk-video__meta { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 0 18px; font-size: 14px; color: var(--ink-2); }
+.kk-video__meta span { white-space: nowrap; }
+.kk-video__more { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 700; color: var(--accent-text); text-decoration: none; }
+.kk-video__more:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.kk-links { margin-top: 56px; }
+.kk-links__list { margin-top: 16px; display: grid; gap: 10px; }
+@media (min-width: 720px) { .kk-links__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } .kk-links__list .kk-empty { grid-column: 1 / -1; } }
+.kk-link { display: grid; align-content: center; height: 100%; min-height: 68px; padding: 12px 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); text-decoration: none; transition: border-color .2s; }
+.kk-link:hover { border-color: var(--line-strong); }
+.kk-link__label { font-weight: 700; line-height: 1.6; }
+.kk-link__label .ext { color: var(--accent-text); }
+.kk-link__addr { font-size: 12px; line-height: 1.6; color: var(--ink-2); overflow-wrap: anywhere; }
+
+/* ここから下は、確認のお願い */
+.kk-check { padding-bottom: 80px; background: var(--paper-2); }
+.kk-fold { padding-block: 14px; border-block: 1.5px dashed var(--line-strong); font-size: 14px; font-weight: 700; line-height: 1.7; text-align: center; color: var(--ink-2); }
+.kk-fold .wrap { display: block; }
+.kk-check .kk-title { margin-top: 56px; scroll-margin-top: 24px; }
+.kk-lead { margin-top: 14px; }
+.kk-ask { margin-top: 24px; padding: 22px 20px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.kk-ask__title { font-size: 18px; }
+.kk-ask__list { margin-top: 12px; display: grid; gap: 10px; }
+.kk-ask__list li { position: relative; padding-left: 26px; font-weight: 700; line-height: 1.8; }
+.kk-ask__list li::before { content: ""; position: absolute; left: 0; top: .42em; width: 15px; height: 15px; background: var(--gold); clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); }
+.kk-points { margin-top: 24px; }
+.kk-points > div { padding-block: 14px; border-top: 1px solid var(--line); }
+.kk-points > div:last-child { border-bottom: 1px solid var(--line); }
+.kk-points dt { font-weight: 700; }
+.kk-points dd { color: var(--ink-2); }
+@media (min-width: 720px) {
+  .kk-ask { padding: 26px 28px; }
+  .kk-points > div { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 16px; }
+}
+
+.kk-replies { margin-top: 24px; display: grid; gap: 14px; }
+.kk-reply { display: grid; align-content: start; justify-items: start; gap: 8px; padding: 20px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); }
+.kk-reply__when { font-size: 14px; font-weight: 700; color: var(--ink-2); }
+.kk-reply__text { font-family: var(--font-serif); font-size: 18px; font-weight: 700; line-height: 1.7; }
+.kk-copy { margin-top: 6px; }
+@media (min-width: 720px) {
+  .kk-replies { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .kk-reply { grid-template-rows: auto 1fr auto; }
+}
+.kk-notes { margin-top: 28px; padding-left: 1.3em; font-size: 14px; color: var(--ink-2); }
+p.kk-notes { padding-left: 0; }
+
+.kk-next { margin-top: 48px; display: grid; gap: 6px; padding: 26px 22px; border-radius: var(--radius); text-decoration: none; }
+.kk-next__date { font-size: 14px; font-weight: 700; letter-spacing: .06em; color: var(--gold-soft); }
+.kk-next__title { font-family: var(--font-serif); font-size: clamp(20px, 5.4vw, 26px); font-weight: 700; line-height: 1.6; letter-spacing: .04em; }
+.kk-next__text { font-size: 14px; line-height: 1.8; color: var(--night-muted); }
+
+/* 主催メンバー用の一覧 */
+.kk-listsec { padding-block: 40px 80px; }
+.kk-wrap--list { max-width: 960px; }
+.kk-how { margin-top: 18px; padding-left: 1.5em; display: grid; gap: 6px; }
+.kk-how li::marker { font-weight: 700; color: var(--accent-text); }
+.kk-listsec p.kk-notes { margin-top: 14px; }
+.kk-sum { margin-top: 28px; display: grid; justify-items: start; gap: 12px; padding: 20px; border-radius: var(--radius); background: var(--paper-2); }
+.kk-sum__count { display: flex; flex-wrap: wrap; gap: 4px 18px; font-weight: 700; }
+.kk-count { white-space: nowrap; }
+.kk-jump { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+.kk-jump__btn { min-height: 44px; padding: 0 16px; border: 1px solid var(--line-strong); border-radius: 999px; background: none; color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; }
+.kk-jump__btn:hover { border-color: var(--ink); }
+.kk-group { margin-top: 48px; scroll-margin-top: 16px; }
+.kk-group .kk-h2:focus { outline: none; }
+.kk-rows { margin-top: 14px; }
+.kk-row { padding-block: 18px 20px; border-top: 1px solid var(--line); }
+.kk-row__name { font-size: 19px; }
+.kk-row__role { font-size: 13px; line-height: 1.7; color: var(--ink-2); }
+.kk-row__memo { margin-top: 8px; padding: 8px 14px; border-radius: 10px; background: var(--lit-bg); color: var(--lit-ink); font-size: 13px; line-height: 1.7; }
+.kk-row__tools { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+.kk-row__tools .btn { min-height: 44px; padding-inline: 16px; font-size: 14px; }
+@media (max-width: 480px) { .kk-row__tools { gap: 6px; } .kk-row__tools .btn { padding-inline: 12px; } .kk-row__tools .kk-select { padding: 0 26px 0 12px; background-position: calc(100% - 15px) 54%, calc(100% - 10px) 54%, 0 0; } } /* スマホでも、1人ぶんの操作を1行に */
+.kk-select {
+  appearance: none; min-height: 44px; padding: 0 34px 0 16px; border: 1.5px solid var(--line-strong); border-radius: 999px;
+  background: linear-gradient(45deg, transparent 50%, currentColor 50%) calc(100% - 19px) 54% / 5px 5px no-repeat, linear-gradient(135deg, currentColor 50%, transparent 50%) calc(100% - 14px) 54% / 5px 5px no-repeat, var(--card);
+  color: var(--ink); font: inherit; font-size: 16px;
+}
+.kk-row[data-state="ok"] .kk-select { background-color: var(--lit-bg); color: var(--lit-ink); }
+.kk-row[data-state="nosenai"] .kk-row__head { opacity: .55; }

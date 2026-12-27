@@ -139,3 +139,19 @@ test('どのページにも共有画像があり、その画像のファイル�
   // 和歌山は、ページには出さない共有画像（shareImage）を使う
   assert.equal(data.venues.find((v) => v.slug === '2027-wakayama')?.shareImage, 'share.jpg', '和歌山の venue.json は "shareImage": "share.jpg" のはずです');
 });
+
+// 載せる前の案を、ご本人だけに見てもらうページ（scripts/lib/page-kakunin.mjs）
+test('確認用のページは、検索にもほかのページにも出ず、中身は鍵つきのまま', async () => {
+  const files = await siteOn(todayJST());
+  const page = files.get('kakunin/index.html');
+  assert.match(page, /<meta name="robots" content="noindex, nofollow">/, '検索に出さない印（noindex）がありません');
+  assert.match(page, /<meta name="referrer" content="strict-origin">/, '鍵の入ったアドレスが、行き先のサイトに伝わる形になっています');
+  assert.doesNotMatch(page, /rel="canonical"|property="og:url"|googletagmanager/, '確認用のページに、正式なアドレスかアクセス解析が入っています');
+  for (const [rel, body] of files) {
+    if (rel.endsWith('.html')) assert.doesNotMatch(body, /href="\/(kakunin|k)\//, `${rel}：確認用のページへのリンクがあります`);
+  }
+  const locked = [...files].filter(([rel]) => /^kakunin\/.+\.txt$/.test(rel));
+  assert.ok(locked.length, '確認用のページの中身がありません');
+  for (const [rel, body] of locked) assert.match(body, /^[A-Za-z0-9+/]{40,}={0,2}$/, `${rel}：鍵のかかっていない文字があります`);
+  assert.equal(files.get('_redirects'), '/k/* /kakunin/ 200\n');
+});

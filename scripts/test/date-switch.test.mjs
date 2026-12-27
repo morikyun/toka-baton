@@ -93,6 +93,9 @@ test('どの日に見ても、その日に組み立て直したサイトと同�
   }
 });
 
+// 確認用のページだけは、公開のあとも、検索にもアクセス解析にも入れない（そうなっているかは links.test.mjs で確かめる）
+const UNLISTED = 'kakunin/index.html';
+
 test('正式に公開する日の0時に、どのページからも「試作」の印と、検索エンジンへのお断りが外れる', async () => {
   // 公開が終わって site.json が変わったあとも確かめられるように、公開の前の形にした写しで組み立てる
   const root = await mkdtemp(path.join(os.tmpdir(), 'relay-'));
@@ -109,7 +112,7 @@ test('正式に公開する日の0時に、どのページからも「試作」�
     const after = '2026-12-21T00:00:00+09:00';
     const draft = /logo__proto|site-footer__proto|<meta name="robots"/;
 
-    const pages = [...baseFiles.keys()].filter((rel) => rel.endsWith('.html') && rel !== '404.html').map(urlPath);
+    const pages = [...baseFiles.keys()].filter((rel) => rel.endsWith('.html') && rel !== '404.html' && rel !== UNLISTED).map(urlPath);
     for (const p of pages) {
       assert.match(await get(p, before), draft, `${p}：公開の前なのに、「試作」の印がありません`);
       assert.doesNotMatch(await get(p, after), draft, `${p}：公開の日なのに、「試作」の印が残っています`);
@@ -148,7 +151,7 @@ test('Google アナリティクスは、正式に公開する日の0時から、
     const file = path.join(root, 'content', 'site.json');
     const site = JSON.parse(await readFile(file, 'utf8'));
     const save = (x) => writeFile(file, JSON.stringify({ ...site, prototype: true, publicFrom: '2026-12-21', ...x }));
-    const htmlOn = async (date) => [...renderSite(await loadAll(root, date))].filter(([rel]) => rel.endsWith('.html'));
+    const htmlOn = async (date) => [...renderSite(await loadAll(root, date))].filter(([rel]) => rel.endsWith('.html') && rel !== UNLISTED);
 
     await save({ analyticsId: 'G-TEST12345' });
     for (const [rel, html] of await htmlOn('2026-12-20')) assert.ok(!html.includes('googletagmanager'), `${rel}：公開の前なのに、アナリティクスのタグが入っています`);

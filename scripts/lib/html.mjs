@@ -125,13 +125,14 @@ if (location.hostname === '${new URL(baseUrl).hostname}') {
 `;
 }
 
-export function layout({ data, title = '', description = '', pagePath = '/', image = '', bodyClass = '', content, hideNext = false }) {
+// unlisted を true にすると、検索に出さず、正式なアドレス（canonical）もアクセス解析も入れない（確認用のページ）。head は、そのページだけの CSS など
+export function layout({ data, title = '', description = '', pagePath = '/', image = '', bodyClass = '', content, hideNext = false, unlisted = false, head = '' }) {
   const { site, next } = data;
   // トップは正式な題名（site.title）、ほかのページは「ページの題名｜短い名前（site.name）」
   const fullTitle = title ? `${title}｜${site.name}` : site.title || `${site.name}｜${site.tagline}`;
   const desc = description || site.description;
   const base = site.baseUrl ? site.baseUrl.replace(/\/$/, '') : '';
-  const abs = base ? base + pagePath : '';
+  const abs = base && !unlisted ? base + pagePath : '';
   // 共有したときの画像は、公開先（baseUrl）が決まってから出す（相対パスでは読まれないため）
   const ogImage = base ? base + (image || SHARE_IMAGE) : '';
   return `<!doctype html>
@@ -141,7 +142,7 @@ export function layout({ data, title = '', description = '', pagePath = '/', ima
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(fullTitle)}</title>
 <meta name="description" content="${esc(desc)}">
-${site.prototype ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<meta name="theme-color" content="#141B31">
+${site.prototype || unlisted ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<meta name="theme-color" content="#141B31">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${esc(site.name)}">
 <meta property="og:title" content="${esc(fullTitle)}">
@@ -155,7 +156,7 @@ ${abs ? `<meta property="og:url" content="${esc(abs)}">\n<link rel="canonical" h
 <link rel="stylesheet" href="/assets/site.css">
 <script>document.documentElement.classList.add('js')</script>
 <script src="/assets/site.js" defer></script>
-${analytics(site)}</head>
+${head}${unlisted ? '' : analytics(site)}</head>
 <body class="${bodyClass}">
 <a class="skip" href="#main">本文へ移動</a>
 ${hideNext ? '' : nextBar(next)}
