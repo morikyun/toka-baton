@@ -106,6 +106,7 @@ p.kk-notes { padding-left: 0; }
 .kk-row__memo { margin-top: 8px; padding: 8px 14px; border-radius: 10px; background: var(--lit-bg); color: var(--lit-ink); font-size: 13px; line-height: 1.7; }
 .kk-row__tools { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
 .kk-row__tools .btn { min-height: 44px; padding-inline: 16px; font-size: 14px; }
+@media (max-width: 480px) { .kk-row__tools { gap: 6px; } .kk-row__tools .btn { padding-inline: 12px; } .kk-row__tools .kk-select { padding: 0 26px 0 12px; background-position: calc(100% - 15px) 54%, calc(100% - 10px) 54%, 0 0; } } /* スマホでも、1人ぶんの操作を1行に */
 .kk-select {
   appearance: none; min-height: 44px; padding: 0 34px 0 16px; border: 1.5px solid var(--line-strong); border-radius: 999px;
   background: linear-gradient(45deg, transparent 50%, currentColor 50%) calc(100% - 19px) 54% / 5px 5px no-repeat, linear-gradient(135deg, currentColor 50%, transparent 50%) calc(100% - 14px) 54% / 5px 5px no-repeat, var(--card);
