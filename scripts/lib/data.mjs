@@ -350,5 +350,11 @@ export async function loadAll(root, today) {
   });
   if (home.music?.youtubeId && !YT.test(home.music.youtubeId)) errors.push('content/home.json: music.youtubeId は11文字の動画IDにしてください。');
 
-  return { site, home, glossary, media, pages, venues, next: venues[nextIdx] || null, today, errors, warnings };
+  // 確認用のページの中身（鍵つき。scripts/lib/page-kakunin.mjs）。読める形の文字が入っていたら、組み立てを止める
+  const kakunin = (await readJson(C('kakunin.json'), 'content/kakunin.json', errors)) || {};
+  if (Object.entries(kakunin).some(([id, body]) => !/^[0-9a-f]{16}$/.test(id) || !/^[A-Za-z0-9+/]{40,}={0,2}$/.test(String(body)))) {
+    errors.push('content/kakunin.json: 鍵つきの中身だけを入れるファイルです。手では書きかえないでください。');
+  }
+
+  return { site, home, glossary, media, pages, kakunin, venues, next: venues[nextIdx] || null, today, errors, warnings };
 }
